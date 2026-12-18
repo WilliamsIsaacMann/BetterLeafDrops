@@ -1,5 +1,6 @@
 package itamio.betterleafdrops;
 
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
@@ -15,25 +16,26 @@ import java.util.List;
 import java.util.function.Supplier;
 
 /**
- * 1.21.1 Forge adapter: a global loot modifier that post-processes every
+ * 1.20.1 Forge adapter: a global loot modifier that post-processes every
  * generated loot list; the shared runtime filters it down to leaf blocks.
  */
 public class LeafDropsModifier extends LootModifier {
-    public static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> SERIALIZERS =
+    public static final DeferredRegister<Codec<? extends IGlobalLootModifier>> SERIALIZERS =
             DeferredRegister.create(ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS,
                     BetterLeafDropsMod.MODID);
-    public static final Supplier<MapCodec<? extends IGlobalLootModifier>> SERIALIZER =
+    public static final Supplier<Codec<? extends IGlobalLootModifier>> SERIALIZER =
             SERIALIZERS.register("leaf_drops", () -> LeafDropsModifier.CODEC);
 
-    public static final MapCodec<LeafDropsModifier> CODEC = RecordCodecBuilder.mapCodec(
+    public static final MapCodec<LeafDropsModifier> MAP_CODEC = RecordCodecBuilder.mapCodec(
             inst -> codecStart(inst).apply(inst, LeafDropsModifier::new));
+    public static final Codec<LeafDropsModifier> CODEC = MAP_CODEC.codec();
 
     public LeafDropsModifier(LootItemCondition[] conditions) {
         super(conditions);
     }
 
     @Override
-    public MapCodec<? extends IGlobalLootModifier> codec() {
+    public Codec<? extends IGlobalLootModifier> codec() {
         return CODEC;
     }
 

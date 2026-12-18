@@ -3,6 +3,7 @@ package itamio.betterleafdrops;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.minecraft.core.Holder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -12,10 +13,11 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Supplier;
 
 /**
- * NeoForge adapter: a global loot modifier that post-processes every
+ * NeoForge 26.3 adapter: a global loot modifier that post-processes every
  * generated loot list; the shared runtime filters it down to leaf blocks.
  */
 public class LeafDropsModifier extends LootModifier {
@@ -28,8 +30,8 @@ public class LeafDropsModifier extends LootModifier {
     public static final MapCodec<LeafDropsModifier> CODEC = RecordCodecBuilder.mapCodec(
             inst -> codecStart(inst).apply(inst, LeafDropsModifier::new));
 
-    public LeafDropsModifier(LootItemCondition[] conditions) {
-        super(conditions);
+    public LeafDropsModifier(Optional<Holder<LootItemCondition>> conditions, int priority) {
+        super(conditions, priority);
     }
 
     @Override
