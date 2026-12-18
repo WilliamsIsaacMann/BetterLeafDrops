@@ -33,6 +33,11 @@ public class LeafDropsModifier extends LootModifier {
     }
 
     @Override
+    public MapCodec<? extends IGlobalLootModifier> codec() {
+        return CODEC;
+    }
+
+    @Override
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
         List<ItemStack> changed = LeafDropsRuntime.transform(context, generatedLoot);
         return changed == generatedLoot ? generatedLoot : new ObjectArrayList<ItemStack>(changed);
