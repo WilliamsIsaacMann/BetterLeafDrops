@@ -8,7 +8,7 @@
   "updateUrl": "",
   "authorList": ["Itamio"],
   "credits": "Licensed ${mod_license}.",
-  "logoFile": "",
+  "logoFile": "mod_icon.png",
   "screenshots": [],
   "dependencies": []
 }]

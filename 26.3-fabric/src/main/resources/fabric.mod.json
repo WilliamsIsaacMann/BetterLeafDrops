@@ -21,5 +21,6 @@
     "fabricloader": ">=0.20.1",
     "minecraft": "~26.3",
     "java": ">=21"
-  }
+  },
+  "icon": "icon.png"
 }
